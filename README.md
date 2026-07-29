@@ -1,22 +1,83 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 📖 PageFlow
 
-# Run and deploy your AI Studio app
+> Leitor minimalista de livros em tela cheia para Android, com suporte a PDF, EPUB e TXT, anotações inteligentes e temas personalizáveis.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/3979eb08-c3a3-4e3a-921f-527f6e5ba9ac
+## ✨ Funcionalidades
 
-## Run Locally
+- **Leitura em tela cheia** — Interface limpa e sem distrações
+- **Suporte a múltiplos formatos** — PDF, EPUB e TXT
+- **Anotações** — Adicione e gerencie anotações em qualquer livro
+- **Biblioteca pessoal** — Organize e acompanhe sua coleção de livros
+- **Temas personalizáveis** — Adapte a aparência à sua preferência de leitura
+- **Integração com Gemini AI** — Recursos inteligentes via Firebase AI Logic
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+---
 
+## 🛠️ Tecnologias
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | Kotlin |
+| UI | Jetpack Compose + Material 3 |
+| Banco de Dados | Room (SQLite) |
+| IA | Firebase AI Logic (Gemini) |
+| Rede | Retrofit + OkHttp + Moshi |
+| Segurança | Firebase App Check (reCAPTCHA) |
+
+---
+
+## 🚀 Como executar localmente
+
+### Pré-requisitos
+
+- [Android Studio](https://developer.android.com/studio) (versão recente)
+- Chave de API do Gemini
+
+### Passos
+
+1. **Clone ou abra o projeto** no Android Studio via **File → Open**
+2. Aguarde o Android Studio sincronizar as dependências Gradle
+3. Crie um arquivo `.env` na raiz do projeto com sua chave de API:
+   ```
+   GEMINI_API_KEY=sua_chave_aqui
+   ```
+   > Veja `.env.example` para referência
+4. No arquivo `app/build.gradle.kts`, remova a linha abaixo caso apareça erro de keystore:
+   ```
+   signingConfig = signingConfigs.getByName("debugConfig")
+   ```
+5. Selecione um emulador ou dispositivo físico (API 24+) e clique em **Run ▶**
+
+---
+
+## 🗂️ Estrutura do Projeto
+
+```
+pageflow/
+├── app/
+│   └── src/main/
+│       ├── java/com/example/
+│       │   ├── MainActivity.kt          # Ponto de entrada
+│       │   ├── data/
+│       │   │   ├── db/                  # Entidades e DAOs do Room
+│       │   │   └── repository/          # Repositórios de dados
+│       │   ├── reader/
+│       │   │   └── BookReaderEngine.kt  # Motor de leitura (PDF/EPUB/TXT)
+│       │   └── ui/
+│       │       ├── screens/
+│       │       │   ├── LibraryScreen.kt # Tela da biblioteca
+│       │       │   └── ReaderScreen.kt  # Tela do leitor
+│       │       ├── theme/               # Temas e estilo
+│       │       └── viewmodel/           # ViewModels
+│       └── res/                         # Recursos (ícones, strings, etc.)
+└── .env.example                         # Exemplo de variáveis de ambiente
+```
+
+---
+
+## 📋 Requisitos do Sistema
+
+- **Android mínimo:** API 24 (Android 7.0 Nougat)
+- **Android alvo:** API 36
