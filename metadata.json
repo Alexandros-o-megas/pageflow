@@ -1,0 +1,6 @@
+{
+  "name": "PageFlow",
+  "description": "Leitor minimalista de livros em tela cheia com suporte a PDF, EPUB, TXT, anotações e temas personalizáveis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
